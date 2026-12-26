@@ -31,6 +31,7 @@
   </main>
 
   <main id="lobby" class="desk" hidden>
+    <p id="lobby-badge" class="status-badge" data-mood="lobby"><span class="phase-dot" aria-hidden="true"></span><span class="phase-text">로비</span></p>
     <h1>숙박부</h1>
     <p id="lobby-info" class="lede"></p>
     <ol id="guests"></ol>
@@ -43,7 +44,7 @@
   <main id="game" hidden>
     <header>
       <div>
-        <p id="phase"></p>
+        <p id="phase" class="status-badge"><span class="phase-dot" aria-hidden="true"></span><span id="phase-text" class="phase-text"></span></p>
         <p id="hint"></p>
       </div>
       <p id="timer" aria-label="남은 시간"></p>
@@ -78,6 +79,7 @@
     </footer>
   </main>
 
+  <div id="phase-curtain" aria-hidden="true"><p id="phase-curtain-title"></p></div>
   <p id="toast" role="alert" hidden></p>
   <script type="module" src="/src/main.js"></script>
 </body>

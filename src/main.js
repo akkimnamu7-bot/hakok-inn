@@ -132,6 +132,52 @@ function render() {
   else if (!inGame) renderLobby()
   else renderGame()
   if (!inGame) { seenMessage = 0; $('log').replaceChildren(); $('text').value = '' }
+  syncPhaseFx()
+}
+
+// ---------------------------------------------------------------- 단계 전환 연출 (페이드 전환 · 상태 배지)
+const MOOD_TITLE = {
+  lobby: '숙박부', intro: '여관에 도착했습니다', speak: '낮', vote: '지목',
+  verdict: '결과', night: '밤', dawn: '새벽', ended: '게임 종료',
+}
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+let seenMood = null, curtainTimer = null
+
+function currentMood() {
+  if (!s.me) return 'entry'
+  if (!s.me.in_game) return 'lobby'
+  return s.phase
+}
+
+function syncPhaseFx() {
+  const mood = currentMood()
+  document.body.dataset.mood = mood
+  $('phase').dataset.mood = mood
+  const lobby = $('lobby-badge'), lobbyText = lobby.querySelector('.phase-text')
+  const playing = !['lobby', 'ended'].includes(s.phase)
+  lobby.dataset.mood = playing ? s.phase : 'lobby'
+  lobbyText.textContent = playing ? `진행 중 · ${MOOD_TITLE[s.phase] ?? ''}` : s.phase === 'ended' ? '게임 종료' : '로비'
+
+  if (seenMood === mood) return
+  const first = seenMood === null
+  seenMood = mood
+  if (first || mood === 'entry') return
+
+  for (const badge of document.querySelectorAll('.status-badge')) {
+    badge.classList.remove('just-changed')
+    void badge.offsetWidth
+    badge.classList.add('just-changed')
+  }
+  if (reducedMotion.matches) return
+  const curtain = $('phase-curtain')
+  curtain.dataset.mood = mood
+  curtain.classList.toggle('strong', mood === 'night' || mood === 'dawn')
+  $('phase-curtain-title').textContent = MOOD_TITLE[mood] ?? ''
+  curtain.classList.remove('on')
+  void curtain.offsetWidth
+  curtain.classList.add('on')
+  clearTimeout(curtainTimer)
+  curtainTimer = setTimeout(() => curtain.classList.remove('on'), mood === 'night' || mood === 'dawn' ? 1850 : 1150)
 }
 
 function renderEntry() {
@@ -155,7 +201,7 @@ function renderGame() {
   const speaker = at(s.speaker), myTurn = phase === 'speak' && s.speaker === me.seat && me.alive
   $('game').dataset.phase = phase
 
-  $('phase').textContent = {
+  $('phase-text').textContent = {
     intro: '여관에 도착했습니다', speak: `${s.day}일째 낮, ${s.round}번째 바퀴`, vote: `${s.day}일째 지목`,
     verdict: `${s.day}일째 결과`, night: `${s.day}일째 밤`, dawn: '새벽', ended: `${ROLE[s.winner]} 승리`,
   }[phase]
