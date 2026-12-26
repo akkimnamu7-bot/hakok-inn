@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14201d">
+  <title>학옥 여관</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314201d'/%3E%3Cpath d='M9 27V13a7 7 0 0 1 14 0v14z' fill='%23e9b44c'/%3E%3C/svg%3E">
+</head>
+<body>
+  <p id="offline" role="status" hidden>연결이 끊겼습니다. 다시 연결하는 중입니다.</p>
+
+  <main id="loading" class="desk">
+    <p>여관 문을 두드리는 중입니다.</p>
+    <p class="note">서버가 잠에서 깨어나는 중이면 30초쯤 걸릴 수 있습니다.</p>
+  </main>
+
+  <main id="entry" class="desk" hidden>
+    <h1>학옥 여관</h1>
+    <p class="lede">눈에 갇힌 여관, 손님 가운데 마피아가 있습니다. 숙박부에 본명을 적고 들어오십시오.</p>
+    <form id="join">
+      <label for="name">본명</label>
+      <div class="row">
+        <input id="name" name="name" autocomplete="name" minlength="2" maxlength="20" required>
+        <button>입장</button>
+      </div>
+    </form>
+    <p id="entry-info" class="note"></p>
+    <p class="note">본명은 대기실과 게임 종료 화면에서 참가자에게 보입니다. 게임 중에는 새로 받은 이름만 쓰입니다. 본명은 여관을 나가면 지워집니다.</p>
+  </main>
+
+  <main id="lobby" class="desk" hidden>
+    <h1>숙박부</h1>
+    <p id="lobby-info" class="lede"></p>
+    <ol id="guests"></ol>
+    <div class="row">
+      <button id="start" hidden>게임 시작</button>
+      <button class="leave quiet" type="button">나가기</button>
+    </div>
+  </main>
+
+  <main id="game" hidden>
+    <header>
+      <div>
+        <p id="phase"></p>
+        <p id="hint"></p>
+      </div>
+      <p id="timer" aria-label="남은 시간"></p>
+    </header>
+    <aside>
+      <section id="card">
+        <p id="card-alias"></p>
+        <p id="card-role"></p>
+        <button id="card-toggle" class="quiet" type="button" aria-pressed="false">신분 가리기</button>
+      </section>
+      <ul id="roster"></ul>
+      <button class="leave quiet" type="button">나가기</button>
+    </aside>
+    <section id="log" aria-live="polite" aria-label="진행 기록" tabindex="0"></section>
+    <footer>
+      <form id="say" hidden>
+        <label for="text">발언 차례입니다. 한 번 보내면 다음 사람에게 넘어갑니다.</label>
+        <div class="row">
+          <textarea id="text" rows="2" maxlength="300" required></textarea>
+          <button>말하기</button>
+        </div>
+      </form>
+      <div id="picks" hidden>
+        <p id="picks-label"></p>
+        <div id="pick-list"></div>
+      </div>
+      <div id="finish" hidden>
+        <button id="restart" type="button">다시 시작</button>
+        <p id="finish-info"></p>
+      </div>
+      <p id="status"></p>
+    </footer>
+  </main>
+
+  <p id="toast" role="alert" hidden></p>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
